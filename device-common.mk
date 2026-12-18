@@ -67,10 +67,6 @@ PRODUCT_COPY_FILES += \
 # Proprieties
 -include $(LOCAL_PATH)/system_prop.mk
 
-# Ramdisk
-PRODUCT_PACKAGES += \
-	init.target.rc
-
 # RIL
 PRODUCT_PACKAGES += \
 	libril \
@@ -80,3 +76,18 @@ PRODUCT_PACKAGES += \
 # Screen density
 PRODUCT_AAPT_CONFIG := normal hdpi xhdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
+
+# PhhIms (VoLTE)
+PRODUCT_PACKAGES += \
+    PhhIms \
+    PhhImsOverlay \
+    privapp-permissions-me.phh.ims.xml
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/csc/feature.xml:$(TARGET_COPY_OUT_SYSTEM)/csc/feature.xml \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.dbg.volte_avail_ovr=1 \
+    persist.dbg.vt_avail_ovr=1 \
+    persist.dbg.wfc_avail_ovr=1
